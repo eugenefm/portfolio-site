@@ -1,10 +1,11 @@
 "use client"
 
 import * as React from "react"
+import { Link } from "@tanstack/react-router"
 import { Field, FieldLabel } from "@ui-sdk/react/field"
-import { PlayIcon, SquareIcon, Trash2Icon } from "lucide-react"
+import { HouseIcon, PlayIcon, SquareIcon, Trash2Icon } from "lucide-react"
 
-import { Button } from "@workspace/ui/components/button"
+import { Button, buttonVariants } from "@workspace/ui/components/button"
 import {
   Display,
   SegmentDisplay,
@@ -47,6 +48,16 @@ function DrumMachine() {
           screen !== "controls" && "max-md:hidden"
         )}
       >
+        <Link
+          to="/"
+          className={cn(
+            buttonVariants({ variant: "secondary", size: "sm" }),
+            "mb-3 self-start"
+          )}
+        >
+          <HouseIcon aria-hidden />
+          Home
+        </Link>
         <h1 className="type-display">Eugene.FM</h1>
         <p className="type-label text-primary">Midi machine</p>
       </header>

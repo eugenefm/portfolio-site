@@ -64,6 +64,31 @@
 
 /* Flat surfaces. Elevation is a hairline; only floating layers get a shadow. */
 @theme {
+  /* Slides in from the right edge, overshoots, then settles. Waits half a
+     second so it arrives after the page has drawn. */
+  --animate-slide-in-bounce: slide-in-bounce 1s ease-out 0.5s backwards;
+  @keyframes slide-in-bounce {
+    0% {
+      transform: translateX(calc(100% + 2rem));
+      animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+    }
+    55% {
+      transform: translateX(-14px);
+      animation-timing-function: ease-in-out;
+    }
+    75% {
+      transform: translateX(6px);
+      animation-timing-function: ease-in-out;
+    }
+    90% {
+      transform: translateX(-2px);
+      animation-timing-function: ease-in-out;
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+
   --shadow-xs: 0 0 #0000;
   --shadow-sm: 0 0 #0000;
   --shadow-md: 0 1px 0 rgb(0 0 0 / 0.05), 0 8px 20px -10px rgb(27 26 26 / 0.35);

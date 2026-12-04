@@ -76,6 +76,9 @@ describe("the Eugene.FM mini player", () => {
     expect(bar.className).toContain("right-4")
     expect(bar.className).toContain("bottom-4")
     expect(bar.className).not.toContain("left-4")
+    // Slides in from the right on load, unless motion is reduced.
+    expect(bar.className).toContain("animate-slide-in-bounce")
+    expect(bar.className).toContain("motion-reduce:animate-none")
     expect(bar.textContent).toContain("Eugene.FM")
     expect(screen.getByRole("button", { name: "Play Eugene.FM" })).toBeTruthy()
     expect(screen.queryByRole("link", { name: "Make a beat" })).toBeNull()

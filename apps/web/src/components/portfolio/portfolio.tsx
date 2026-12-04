@@ -413,17 +413,9 @@ function Portfolio() {
 
       <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
         <Legend size="micro">Built by Eugene Michasiw</Legend>
-        <div className="flex items-center gap-4">
-          <Link to="/fm" className="type-micro text-primary hover:underline">
-            Eugene.FM
-          </Link>
-          <Link
-            to="/design"
-            className="type-micro text-muted-foreground hover:text-foreground"
-          >
-            Design system
-          </Link>
-        </div>
+        <Link to="/fm" className="type-micro text-primary hover:underline">
+          Eugene.FM
+        </Link>
       </footer>
 
       <MiniPlayer />

@@ -53,6 +53,18 @@ vi.mock("./drum-engine", () => ({
   },
 }))
 
+vi.mock("@tanstack/react-router", () => ({
+  Link: ({
+    to,
+    children,
+    ...props
+  }: React.ComponentProps<"a"> & { to: string }) => (
+    <a href={to} {...props}>
+      {children}
+    </a>
+  ),
+}))
+
 const engine = () => engines[0]
 const step = (drum: string, number: number) =>
   screen.getByRole("button", { name: `${drum}, step ${number}` })
@@ -92,6 +104,18 @@ describe("the machine", () => {
       screen.queryAllByRole("button").filter((b) => b.dataset.playing)
     ).toHaveLength(0)
     expect(engines).toHaveLength(0)
+  })
+
+  test("a Home button above the title leads back to the portfolio", () => {
+    render(<DrumMachine />)
+
+    const home = screen.getByRole("link", { name: "Home" })
+    const title = screen.getByRole("heading", { name: "Eugene.FM" })
+
+    expect(home.getAttribute("href")).toBe("/")
+    expect(
+      home.compareDocumentPosition(title) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy()
   })
 
   test("Play starts the engine and the button becomes Stop", async () => {

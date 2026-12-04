@@ -17,7 +17,7 @@ function MiniPlayer() {
       aria-label="Eugene.FM player"
       data-playing={machine.playing ? "" : undefined}
       className={cn(
-        "fixed right-4 bottom-4 z-40 flex items-center gap-3 rounded-xl border border-border bg-card p-2 shadow-md transition-all duration-300",
+        "fixed right-4 bottom-4 z-40 flex animate-slide-in-bounce items-center gap-3 rounded-xl border border-border bg-card p-2 shadow-md transition-all duration-300 motion-reduce:animate-none",
         machine.playing
           ? "left-4 max-md:right-0 max-md:bottom-0 max-md:left-0 max-md:rounded-none max-md:border-x-0 max-md:border-b-0"
           : "pr-4"

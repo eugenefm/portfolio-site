@@ -25,6 +25,17 @@ export const Route = createRootRoute({
         rel: "stylesheet",
         href: appCss,
       },
+      // An orange play button. BASE_URL keeps the paths right under a sub-path.
+      {
+        rel: "icon",
+        type: "image/svg+xml",
+        href: `${import.meta.env.BASE_URL}favicon.svg`,
+      },
+      {
+        rel: "icon",
+        sizes: "48x48",
+        href: `${import.meta.env.BASE_URL}favicon.ico`,
+      },
     ],
     // Sets the theme before the first paint, so there is no flash.
     scripts: [{ children: THEME_SCRIPT }],
