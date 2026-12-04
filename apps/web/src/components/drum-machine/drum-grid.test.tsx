@@ -62,11 +62,13 @@ describe("the grid", () => {
     expect(within(grid).getAllByRole("gridcell")).toHaveLength(
       ROWS.length * STEPS
     )
-    for (const row of ROWS) {
-      for (let number = 1; number <= STEPS; number++) {
-        expect(step(row.label, number).tagName).toBe("BUTTON")
-      }
-    }
+    const buttons = within(grid).getAllByRole("button")
+    expect(buttons).toHaveLength(ROWS.length * STEPS)
+    expect(buttons.map((button) => button.getAttribute("aria-label"))).toEqual(
+      ROWS.flatMap((row) =>
+        Array.from({ length: STEPS }, (_, i) => `${row.label}, step ${i + 1}`)
+      )
+    )
   })
 
   test("shows which squares are on", () => {
