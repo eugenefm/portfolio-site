@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router"
 import { Portfolio } from "@/components/portfolio/portfolio"
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [{ title: "Eugene Michasiw | Web Developer" }] }),
+  head: () => ({ meta: [{ title: "Eugene Michasiw | Software Developer" }] }),
   component: Home,
 })
 

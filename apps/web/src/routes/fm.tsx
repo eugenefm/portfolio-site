@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router"
 import { DrumMachine } from "@/components/drum-machine/drum-machine"
 
 export const Route = createFileRoute("/fm")({
-  head: () => ({ meta: [{ title: "Drum machine" }] }),
+  head: () => ({ meta: [{ title: "Eugene Michasiw | MIDI Machine" }] }),
   component: App,
 })
 
