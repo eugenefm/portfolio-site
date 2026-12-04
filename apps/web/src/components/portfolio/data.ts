@@ -75,10 +75,9 @@ const PROJECTS: Project[] = [
     category: "Frontend Modernization",
     title: "DealMaker",
     summary:
-      "I lead the modernization of DealMaker's frontend platform, migrating legacy Rails views to SvelteKit and building embeddable web components with a dynamic theming design system.",
+      "I lead the modernization of DealMaker's frontend platform, building the architecture, design system, and tooling that let teams ship fast and stay consistent.",
     details: [
-      "I architect a SvelteKit SPA and embeddable web components with dynamic white-label theming so host sites maintain seamless visual cohesion.",
-      "I build AI chat and generative UI experiences, and lead major migrations of core frontend dependencies across the platform.",
+      "I migrated legacy Rails views to a SvelteKit SPA and built embeddable web components with dynamic white-label theming that blend seamlessly into any host site. I've also shipped AI chat and generative UI experiences, and led major migrations of core frontend dependencies across the platform.",
     ],
     tech: [
       "Svelte / SvelteKit",
