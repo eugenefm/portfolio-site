@@ -37,12 +37,20 @@ function createFakeContext() {
   const analysers: FakeAnalyser[] = []
   // What the analyser hears: one byte per bin, set by the test.
   let heard: Uint8Array = new Uint8Array(0)
+  const listeners: (() => void)[] = []
   const raw = {
     currentTime: 0,
     sampleRate: 8000,
+    state: "running" as string,
     destination: node(),
     resume: vi.fn(async () => {}),
     close: vi.fn(async () => {}),
+    addEventListener: vi.fn((_type: string, listener: () => void) => {
+      listeners.push(listener)
+    }),
+    removeEventListener: vi.fn((_type: string, listener: () => void) => {
+      listeners.splice(listeners.indexOf(listener), 1)
+    }),
     createDynamicsCompressor: node,
     createAnalyser: () => {
       const analyser: FakeAnalyser = {
@@ -99,6 +107,14 @@ function createFakeContext() {
     hear: (bins: Uint8Array) => {
       heard = bins
     },
+    // The browser changing the audio's state, as it does when a phone locks.
+    changeState: (state: string) => {
+      raw.state = state
+      for (const listener of [...listeners]) {
+        listener()
+      }
+    },
+    listeners,
   }
 }
 
@@ -116,12 +132,14 @@ function setup(
     instrument: options.instrument ?? "keys",
   }
   const steps: { step: number | null; at: number }[] = []
+  const interrupts: number[] = []
   const engine = new DrumEngine({
     createContext: () => fake.ctx,
     getPattern: () => state.pattern,
     getTempo: () => state.tempo,
     getInstrument: () => state.instrument,
     onStep: (step) => steps.push({ step, at: fake.raw.currentTime }),
+    onInterrupt: () => interrupts.push(fake.raw.currentTime),
   })
   const advance = (seconds: number) => {
     for (let elapsed = 0; elapsed < seconds - 1e-9; elapsed += 0.01) {
@@ -129,7 +147,7 @@ function setup(
       vi.advanceTimersByTime(10)
     }
   }
-  return { ...fake, engine, state, steps, advance }
+  return { ...fake, engine, state, steps, interrupts, advance }
 }
 
 const kicks = (starts: Start[]) =>
@@ -332,6 +350,98 @@ describe("DrumEngine", () => {
 
     expect(run.raw.close).toHaveBeenCalledOnce()
     expect(run.engine.isRunning()).toBe(false)
+  })
+})
+
+describe("when the audio is taken away", () => {
+  for (const state of ["suspended", "interrupted"]) {
+    test(`stops and says so as soon as the browser reports it ${state}`, async () => {
+      const run = setup({ pattern: [stepKey(0, 0)] })
+      await run.engine.start()
+      run.advance(0.3)
+      expect(run.interrupts).toEqual([])
+
+      run.changeState(state)
+
+      expect(run.engine.isRunning()).toBe(false)
+      expect(run.interrupts).toHaveLength(1)
+      expect(run.steps.at(-1)?.step).toBeNull()
+      const before = run.starts.length
+      run.advance(1)
+      expect(run.starts).toHaveLength(before)
+      run.engine.dispose()
+    })
+  }
+
+  test("a page restored with the audio already stalled stops when it checks", async () => {
+    const run = setup()
+    await run.engine.start()
+    // Frozen with the page: no event ever arrived.
+    run.raw.state = "suspended"
+
+    run.engine.sync()
+
+    expect(run.engine.isRunning()).toBe(false)
+    expect(run.interrupts).toHaveLength(1)
+    run.engine.dispose()
+  })
+
+  test("stops if it says running but the audio clock has stopped", async () => {
+    const run = setup()
+    await run.engine.start()
+    run.advance(0.3)
+
+    run.engine.sync()
+    // Safari after an interruption: "running", but time goes nowhere.
+    vi.advanceTimersByTime(300)
+
+    expect(run.engine.isRunning()).toBe(false)
+    expect(run.interrupts).toHaveLength(1)
+    run.engine.dispose()
+  })
+
+  test("carries on when the audio is fine", async () => {
+    const run = setup()
+    await run.engine.start()
+    run.advance(0.3)
+
+    run.engine.sync()
+    run.advance(0.3)
+
+    expect(run.engine.isRunning()).toBe(true)
+    expect(run.interrupts).toEqual([])
+    run.engine.dispose()
+  })
+
+  test("checking a stopped engine does nothing", () => {
+    const run = setup()
+    run.engine.sync()
+    vi.advanceTimersByTime(300)
+    expect(run.interrupts).toEqual([])
+  })
+
+  test("does not start, or look like it is playing, when the browser will not run the audio", async () => {
+    const run = setup({ pattern: [stepKey(0, 0)] })
+    run.raw.resume.mockImplementationOnce(async () => {
+      run.raw.state = "suspended"
+    })
+
+    await run.engine.start()
+    run.advance(0.5)
+
+    expect(run.engine.isRunning()).toBe(false)
+    expect(run.starts).toEqual([])
+    run.engine.dispose()
+  })
+
+  test("stops listening to the audio once disposed", async () => {
+    const run = setup()
+    await run.engine.start()
+    expect(run.listeners).toHaveLength(1)
+
+    run.engine.dispose()
+
+    expect(run.listeners).toHaveLength(0)
   })
 })
 

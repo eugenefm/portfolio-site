@@ -24,12 +24,20 @@ type DrumEngineOptions = {
   getTempo: () => number
   getInstrument: () => InstrumentId
   onStep: (step: number | null) => void
+  // The audio was stopped from outside: the phone locked, the browser was
+  // closed, a call came in. The engine has already stopped by the time this runs.
+  onInterrupt?: () => void
   createContext?: () => AudioContext
 }
 
 const TICK_MS = 25
 const SCHEDULE_AHEAD = 0.1
 const START_DELAY = 0.05
+// Safari "interrupted" is not in every lib typing, so compare as strings.
+const STALLED = new Set<string>(["suspended", "interrupted", "closed"])
+// Safari can report "running" after an interruption while the clock is dead.
+// If the clock has not moved in this long, nothing is being played.
+const CLOCK_CHECK_MS = 250
 
 const stepDuration = (tempo: number) => {
   const bpm = Math.min(MAX_TEMPO, Math.max(MIN_TEMPO, tempo))
@@ -311,7 +319,9 @@ class DrumEngine {
     }
     const ctx = this.context()
     await ctx.resume()
-    if (this.isRunning()) {
+    // The browser can refuse to let audio run. Stay stopped, so nothing looks
+    // like it is playing when it is not.
+    if (this.isRunning() || STALLED.has(ctx.state)) {
       return
     }
     this.bus = ctx.createGain()
@@ -359,8 +369,33 @@ class DrumEngine {
     return bandLevels(this.bins, this.ctx.sampleRate, bands)
   }
 
+  // Checks that a running beat can still be heard. Call it when the page comes
+  // back. Stops the beat and reports it if the audio has stalled underneath it.
+  sync = () => {
+    const ctx = this.ctx
+    if (!ctx || !this.isRunning()) {
+      return
+    }
+    if (STALLED.has(ctx.state)) {
+      this.interrupt()
+      return
+    }
+    const before = ctx.currentTime
+    setTimeout(() => {
+      if (this.ctx === ctx && this.isRunning() && ctx.currentTime === before) {
+        this.interrupt()
+      }
+    }, CLOCK_CHECK_MS)
+  }
+
+  private interrupt() {
+    this.stop()
+    this.options.onInterrupt?.()
+  }
+
   dispose() {
     this.stop()
+    this.ctx?.removeEventListener("statechange", this.sync)
     void this.ctx?.close()
     this.ctx = null
     this.master = null
@@ -387,6 +422,8 @@ class DrumEngine {
       this.master.gain.value = 0.7
       this.master.connect(compressor)
       this.noise = createNoise(ctx)
+      // Locking the phone or leaving the browser suspends the audio. Hear it.
+      ctx.addEventListener("statechange", this.sync)
       this.ctx = ctx
     }
     return this.ctx

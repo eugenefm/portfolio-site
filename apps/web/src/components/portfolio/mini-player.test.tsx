@@ -1,5 +1,5 @@
 import * as React from "react"
-import { render, screen } from "@testing-library/react"
+import { act, render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { beforeEach, describe, expect, test, vi } from "vitest"
 
@@ -29,6 +29,7 @@ type Options = {
   getTempo: () => number
   getInstrument: () => string
   onStep: (step: number | null) => void
+  onInterrupt: () => void
 }
 
 const engines = vi.hoisted(
@@ -40,6 +41,8 @@ const engines = vi.hoisted(
       stop: ReturnType<typeof vi.fn>
       levels: ReturnType<typeof vi.fn>
       dispose: ReturnType<typeof vi.fn>
+      sync: ReturnType<typeof vi.fn>
+      refuse: boolean
       isRunning: () => boolean
     }[]
 )
@@ -48,9 +51,12 @@ vi.mock("@/components/drum-machine/drum-engine", () => ({
   DrumEngine: class {
     options: Options
     running = false
+    // The browser will not run the audio, so start leaves it stopped.
+    refuse = false
     start = vi.fn(async () => {
-      this.running = true
+      this.running = !this.refuse
     })
+    sync = vi.fn()
     stop = vi.fn(() => {
       this.running = false
       this.options.onStep(null)
@@ -169,6 +175,67 @@ describe("the Eugene.FM mini player", () => {
     await user.click(screen.getByRole("button", { name: "Play Eugene.FM" }))
     expect(bar.className).not.toContain("animate-slide-in-up")
     expect(bar.className).toContain("left-4")
+  })
+
+  test("goes back to Play when the phone takes the audio away", async () => {
+    const user = userEvent.setup()
+    render(<MiniPlayer />)
+    await user.click(screen.getByRole("button", { name: "Play Eugene.FM" }))
+    expect(screen.getByRole("button", { name: "Stop Eugene.FM" })).toBeTruthy()
+
+    // The browser was closed and reopened: the audio is gone. The engine has
+    // stopped itself and says so.
+    act(() => {
+      engines[0].running = false
+      engines[0].options.onInterrupt()
+    })
+
+    expect(screen.getByRole("button", { name: "Play Eugene.FM" })).toBeTruthy()
+    expect(screen.queryByRole("link", { name: "Make a beat" })).toBeNull()
+    const bar = screen.getByRole("complementary", { name: "Eugene.FM player" })
+    expect(bar.hasAttribute("data-playing")).toBe(false)
+
+    // And Play starts it again.
+    await user.click(screen.getByRole("button", { name: "Play Eugene.FM" }))
+    expect(engines[0].start).toHaveBeenCalledTimes(2)
+    expect(screen.getByRole("button", { name: "Stop Eugene.FM" })).toBeTruthy()
+  })
+
+  test("does not look like it is playing when the browser will not run the audio", async () => {
+    const user = userEvent.setup()
+    render(<MiniPlayer />)
+    // The engine exists once Play has been pressed once.
+    await user.click(screen.getByRole("button", { name: "Play Eugene.FM" }))
+    act(() => {
+      engines[0].running = false
+      engines[0].options.onInterrupt()
+    })
+    engines[0].refuse = true
+
+    await user.click(screen.getByRole("button", { name: "Play Eugene.FM" }))
+
+    expect(screen.getByRole("button", { name: "Play Eugene.FM" })).toBeTruthy()
+    expect(screen.queryByRole("link", { name: "Make a beat" })).toBeNull()
+  })
+
+  test("checks the audio when the page comes back, not when it goes away", async () => {
+    const user = userEvent.setup()
+    render(<MiniPlayer />)
+    await user.click(screen.getByRole("button", { name: "Play Eugene.FM" }))
+
+    const visibility = vi.spyOn(document, "visibilityState", "get")
+    visibility.mockReturnValue("hidden")
+    document.dispatchEvent(new Event("visibilitychange"))
+    expect(engines[0].sync).not.toHaveBeenCalled()
+
+    visibility.mockReturnValue("visible")
+    document.dispatchEvent(new Event("visibilitychange"))
+    expect(engines[0].sync).toHaveBeenCalledOnce()
+
+    // A page restored from the back/forward cache.
+    window.dispatchEvent(new Event("pageshow"))
+    expect(engines[0].sync).toHaveBeenCalledTimes(2)
+    visibility.mockRestore()
   })
 
   test("keeps playing across navigation into the full drum machine when wrapped in DrumMachineProvider", async () => {

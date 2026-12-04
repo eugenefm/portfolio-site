@@ -38,13 +38,33 @@ function useDrumMachineState() {
       getTempo: () => tempoRef.current,
       getInstrument: () => instrumentRef.current,
       onStep: setPlayhead,
+      // The phone took the audio away. Say so, rather than look like it plays.
+      onInterrupt: () => setPlaying(false),
     })
     return engineRef.current
   }, [])
 
+  // Closing the browser or locking the phone suspends the audio, and a page
+  // that is restored afterwards still thinks it is playing. Check on return.
+  React.useEffect(() => {
+    const check = () => engineRef.current?.sync()
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") {
+        check()
+      }
+    }
+    document.addEventListener("visibilitychange", onVisibility)
+    window.addEventListener("pageshow", check)
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility)
+      window.removeEventListener("pageshow", check)
+    }
+  }, [])
+
   const play = React.useCallback(async () => {
     await engine().start()
-    setPlaying(true)
+    // The browser may have refused to run the audio, so ask the engine.
+    setPlaying(engine().isRunning())
   }, [engine])
 
   const stop = React.useCallback(() => {
