@@ -85,7 +85,7 @@ function DrumMachine() {
         )}
       >
         <h1 className="type-display">Eugene.FM</h1>
-        <p className="type-label text-primary">Midi machine</p>
+        <p className="type-label text-primary-ink">Midi machine</p>
       </header>
       <div
         className={cn(

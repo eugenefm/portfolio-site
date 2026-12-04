@@ -63,7 +63,7 @@ function SectionHeading({
 }) {
   return (
     <PanelHeader className="gap-2">
-      <span className="type-label text-primary">{eyebrow}</span>
+      <span className="type-label text-primary-ink">{eyebrow}</span>
       <h2 className="type-section uppercase">{title}</h2>
     </PanelHeader>
   )
@@ -77,7 +77,9 @@ function ProjectCard({ project }: { project: Project }) {
     <Card className="flex flex-col justify-between">
       <div className="flex flex-col gap-5">
         <CardHeader className="gap-1">
-          <span className="type-micro text-primary">{project.category}</span>
+          <span className="type-micro text-primary-ink">
+            {project.category}
+          </span>
           <CardTitle>{project.title}</CardTitle>
         </CardHeader>
 
@@ -162,7 +164,9 @@ function Portfolio() {
       <Panel className="flex flex-col gap-8 p-6 sm:p-10">
         <div className="flex flex-col gap-6">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <span className="type-label text-primary">Software Developer</span>
+            <span className="type-label text-primary-ink">
+              Software Developer
+            </span>
             <Legend size="micro">Toronto</Legend>
           </div>
 
@@ -317,7 +321,7 @@ function Portfolio() {
               <Card key={item.school} size="sm">
                 <CardHeader>
                   <CardTitle className="text-base">{item.school}</CardTitle>
-                  <p className="type-micro text-primary">{item.program}</p>
+                  <p className="type-micro text-primary-ink">{item.program}</p>
                 </CardHeader>
               </Card>
             ))}
@@ -423,7 +427,7 @@ function Portfolio() {
 
       <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
         <Legend size="micro">Built by Eugene Michasiw</Legend>
-        <Link to="/fm" className="type-micro text-primary hover:underline">
+        <Link to="/fm" className="type-micro text-primary-ink hover:underline">
           Eugene.FM
         </Link>
       </footer>

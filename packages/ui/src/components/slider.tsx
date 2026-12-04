@@ -39,7 +39,7 @@ function Slider({
         {Array.from({ length: _values.length }, (_, index) => (
           <SliderThumb
             key={index}
-            className="block h-6 w-3.5 shrink-0 rounded-sm border border-foreground/60 bg-secondary transition-colors duration-150 select-none after:absolute after:inset-x-0 after:top-1/2 after:h-px after:bg-foreground/60 hover:bg-accent focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50"
+            className="block h-6 w-3.5 shrink-0 rounded-sm border border-foreground/60 bg-secondary transition-colors duration-150 select-none after:absolute after:inset-x-0 after:top-1/2 after:h-px after:bg-foreground/60 hover:bg-accent disabled:pointer-events-none disabled:opacity-50"
           />
         ))}
       </SliderControl>

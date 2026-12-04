@@ -39,6 +39,7 @@
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
+  --color-primary-ink: var(--primary-ink);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -104,6 +105,9 @@
   /* Orange key. #de330e is the lightest orange that still holds 4.5:1 with white. */
   --primary: #de330e;
   --primary-foreground: #ffffff;
+  /* Small orange text. #de330e is 3.86:1 on the off-white page, so labels use
+     a darker orange that clears 4.5:1. Fills stay on --primary. */
+  --primary-ink: #c62d0c;
 
   /* Light gray key. */
   --secondary: #cfcbc8;
@@ -157,6 +161,8 @@
 
   --primary: #de330e;
   --primary-foreground: #ffffff;
+  /* #de330e is 3.76:1 on the dark page. Signal orange clears 4.5:1 there. */
+  --primary-ink: #fc3a10;
 
   --secondary: #2e2c2b;
   --secondary-foreground: #ece8e5;
@@ -266,4 +272,25 @@
   outline: 2px solid var(--ring);
   outline-offset: 2px;
   --tw-ring-shadow: 0 0 #0000;
+}
+
+/* Port strips run to the edge of the screen and clip overflow, so an outline
+   drawn outside the segment disappears. Draw it inside instead. On an orange
+   segment the orange line vanishes, so that one is dark. The element type is
+   in the selector so this beats the outline above. */
+:is(a, button, [role="button"])[data-slot="port-strip-item"]:focus-visible {
+  outline-offset: -2px;
+}
+/* The thumb's range input takes the focus, and it is clipped and invisible,
+   so the outline has to be drawn on the thumb around it. */
+[data-slot="slider-thumb"]:has(:focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+:is(a, button, [role="button"])[data-slot="port-strip-item"]:is(
+    [aria-pressed="true"],
+    [aria-current="page"]
+  ):focus-visible {
+  outline-color: var(--display);
 }
