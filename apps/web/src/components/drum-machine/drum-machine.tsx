@@ -3,9 +3,16 @@
 import * as React from "react"
 import { Link } from "@tanstack/react-router"
 import { Field, FieldLabel } from "@ui-sdk/react/field"
-import { HouseIcon, PlayIcon, SquareIcon, Trash2Icon } from "lucide-react"
+import {
+  ArrowLeftIcon,
+  MoonIcon,
+  PlayIcon,
+  SquareIcon,
+  SunIcon,
+  Trash2Icon,
+} from "lucide-react"
 
-import { Button, buttonVariants } from "@workspace/ui/components/button"
+import { Button } from "@workspace/ui/components/button"
 import {
   Display,
   SegmentDisplay,
@@ -23,6 +30,7 @@ import {
 import { Slider } from "@workspace/ui/components/slider"
 import { cn } from "@workspace/ui/lib/utils"
 
+import { useDarkMode } from "@/components/theme-toggle"
 import { useMediaQuery } from "@/lib/use-media-query"
 
 import { DrumGrid } from "./drum-grid"
@@ -39,25 +47,43 @@ function DrumMachine() {
   const [loaded, setLoaded] = React.useState("")
   const [screen, setScreen] = React.useState<ScreenId>("controls")
   const compact = useMediaQuery(COMPACT_QUERY)
+  const { dark, apply } = useDarkMode()
 
   return (
     <div className="flex flex-col gap-6 max-md:pb-20">
+      <nav
+        aria-label="Machine"
+        className="fixed inset-x-0 top-0 z-50 bg-secondary pt-[env(safe-area-inset-top)] shadow-[0_6px_12px_-8px_rgb(27_26_26/0.16)] dark:shadow-[0_10px_18px_-8px_rgb(0_0_0/0.75)]"
+      >
+        <PortStrip className="rounded-none">
+          <PortStripItem
+            className="h-11 justify-start gap-3 px-4"
+            render={<Link to="/" />}
+          >
+            <ArrowLeftIcon className="size-3.5" aria-hidden />
+            Back
+          </PortStripItem>
+          <PortStripItem grow aria-hidden className="h-11" />
+          <PortStripItem
+            aria-label="Dark mode"
+            aria-pressed={dark}
+            className="size-11 shrink-0 px-0"
+            render={<button type="button" onClick={() => apply(!dark)} />}
+          >
+            {dark ? (
+              <SunIcon className="size-3.5" aria-hidden />
+            ) : (
+              <MoonIcon className="size-3.5" aria-hidden />
+            )}
+          </PortStripItem>
+        </PortStrip>
+      </nav>
       <header
         className={cn(
           "mb-2 flex flex-col gap-1",
           screen !== "controls" && "max-md:hidden"
         )}
       >
-        <Link
-          to="/"
-          className={cn(
-            buttonVariants({ variant: "secondary", size: "sm" }),
-            "mb-3 self-start"
-          )}
-        >
-          <HouseIcon aria-hidden />
-          Home
-        </Link>
         <h1 className="type-display">Eugene.FM</h1>
         <p className="type-label text-primary">Midi machine</p>
       </header>
@@ -181,7 +207,7 @@ function DrumMachine() {
       </div>
       <div
         className={cn(
-          "@container overflow-x-auto pb-2",
+          "@container pb-2 max-md:px-6 md:overflow-x-auto",
           screen === "controls" && "max-md:hidden"
         )}
       >
@@ -201,14 +227,14 @@ function DrumMachine() {
       </div>
       <nav
         aria-label="Screens"
-        className="fixed inset-x-0 bottom-0 z-40 border-t bg-background p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 shadow-[0_-6px_12px_-8px_rgb(27_26_26/0.16)] md:hidden dark:shadow-[0_-10px_18px_-8px_rgb(0_0_0/0.75)]"
       >
-        <PortStrip>
+        <PortStrip className="rounded-none">
           {SCREENS.map((candidate) => (
             <PortStripItem
               key={candidate.id}
               grow
-              className="h-11"
+              className="h-auto px-4 pt-3.5 pb-[calc(0.875rem+env(safe-area-inset-bottom))]"
               aria-current={candidate.id === screen ? "page" : undefined}
               render={
                 <button type="button" onClick={() => setScreen(candidate.id)} />

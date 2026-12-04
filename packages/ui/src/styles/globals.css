@@ -64,28 +64,23 @@
 
 /* Flat surfaces. Elevation is a hairline; only floating layers get a shadow. */
 @theme {
-  /* Slides in from the right edge, overshoots, then settles. Waits half a
-     second so it arrives after the page has drawn. */
-  --animate-slide-in-bounce: slide-in-bounce 1s ease-out 0.5s backwards;
+  /* Stopped: in from the right. Playing: up from below the screen. */
+  --animate-slide-in-bounce: slide-in-bounce 0.6s ease-out backwards;
+  --animate-slide-in-up: slide-in-up 0.45s ease-out backwards;
   @keyframes slide-in-bounce {
-    0% {
+    from {
       transform: translateX(calc(100% + 2rem));
-      animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
     }
-    55% {
-      transform: translateX(-14px);
-      animation-timing-function: ease-in-out;
-    }
-    75% {
-      transform: translateX(6px);
-      animation-timing-function: ease-in-out;
-    }
-    90% {
-      transform: translateX(-2px);
-      animation-timing-function: ease-in-out;
-    }
-    100% {
+    to {
       transform: translateX(0);
+    }
+  }
+  @keyframes slide-in-up {
+    from {
+      transform: translateY(calc(100% + 1.5rem));
+    }
+    to {
+      transform: translateY(0);
     }
   }
 
@@ -204,6 +199,15 @@
 @utility type-display {
   font-stretch: 125%;
   font-size: clamp(1.75rem, 1rem + 2.5vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+/* Section headings: the display face, a step under the page name. */
+@utility type-section {
+  font-stretch: 125%;
+  font-size: clamp(1.625rem, 1.05rem + 2.1vw, 2.45rem);
   font-weight: 400;
   line-height: 1;
   letter-spacing: -0.01em;

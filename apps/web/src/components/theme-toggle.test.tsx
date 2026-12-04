@@ -5,7 +5,17 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest"
 
 import { THEME_KEY } from "@/lib/theme"
 
-import { ThemeToggle } from "./theme-toggle"
+import { FloatingThemeToggle, ThemeToggle } from "./theme-toggle"
+
+const pathname = vi.hoisted(() => ({ current: "/" }))
+
+vi.mock("@tanstack/react-router", () => ({
+  useRouterState: ({
+    select,
+  }: {
+    select: (state: { location: { pathname: string } }) => string
+  }) => select({ location: { pathname: pathname.current } }),
+}))
 
 const html = document.documentElement
 const toggle = () => screen.getByRole("button", { name: "Dark mode" })
@@ -110,6 +120,34 @@ describe("the dark mode toggle", () => {
     expect(html.classList.contains("dark")).toBe(true)
     await user.keyboard(" ")
     expect(html.classList.contains("dark")).toBe(false)
+  })
+})
+
+describe("the floating dark mode toggle", () => {
+  beforeEach(() => {
+    pathname.current = "/"
+  })
+
+  test("sits flush in the corner, the same square as the drum machine strip", () => {
+    start({ system: false })
+    render(<FloatingThemeToggle />)
+
+    const button = toggle()
+    expect(button.className).toContain("size-11")
+    expect(button.className).toContain("px-0")
+    const corner = button.parentElement!.parentElement!
+    expect(corner.className).toContain("fixed")
+    expect(corner.className).toContain("top-0")
+    expect(corner.className).toContain("right-0")
+    expect(corner.className).not.toContain("top-3")
+    expect(corner.className).not.toContain("right-3")
+  })
+
+  test("stays off the drum machine, which has its own strip", () => {
+    pathname.current = "/fm"
+    start({ system: false })
+    render(<FloatingThemeToggle />)
+    expect(screen.queryByRole("button", { name: "Dark mode" })).toBeNull()
   })
 })
 

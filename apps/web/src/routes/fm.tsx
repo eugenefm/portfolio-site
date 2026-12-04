@@ -9,7 +9,7 @@ export const Route = createFileRoute("/fm")({
 
 function App() {
   return (
-    <main className="mx-auto flex max-w-6xl flex-col gap-8 px-4 pt-16 pb-4 sm:px-6 sm:pb-6">
+    <main className="mx-auto flex max-w-6xl flex-col gap-8 px-4 pt-[calc(4.25rem+env(safe-area-inset-top))] pb-4 sm:px-6 sm:pb-6">
       <DrumMachine />
     </main>
   )

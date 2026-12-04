@@ -260,6 +260,11 @@ describe("the sections", () => {
     for (const rail of rails) {
       expect(rail.getAttribute("aria-hidden")).toBe("true")
     }
+    // A phone draws no second legend over the columns.
+    const loose = [...document.querySelectorAll('[data-slot="legend"]')].filter(
+      (legend) => !legend.closest('[data-slot="legend-rail"]')
+    )
+    expect(loose).toHaveLength(0)
     // Every row is still named for assistive technology, but none is drawn.
     const headers = screen.getAllByRole("rowheader")
     expect(headers).toHaveLength(ROWS.length)
@@ -348,6 +353,10 @@ describe("the grid on a phone", () => {
     expect(side[4].className).toContain("mt-2")
     expect(side[3].className).not.toContain("mt-2")
     expect(cells()[4].className).toContain("max-md:mt-2")
+    // Out of the flow, so the squares can sit in the middle of the page.
+    const column = side[0].parentElement!.parentElement!
+    expect(column.className).toContain("absolute")
+    expect(column.className).toContain("md:hidden")
   })
 
   test("the columns are spread across the width, each one the width of a square", () => {
@@ -355,7 +364,7 @@ describe("the grid on a phone", () => {
     const body = screen.getByRole("rowgroup", {
       name: "Drums",
     }).lastElementChild
-    expect(body?.className).toContain("max-md:justify-between")
+    expect(body?.className).toContain("max-md:justify-center")
     for (const row of screen.getAllByRole("row")) {
       expect(row.className).toContain("max-md:w-(--cell)")
       expect(row.className).toContain("max-md:flex-none")

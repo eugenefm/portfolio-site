@@ -4,7 +4,7 @@ import * as React from "react"
 import type { ChangeDetails } from "@ui-sdk/core"
 
 import { Led } from "@workspace/ui/components/led"
-import { Legend, LegendRail } from "@workspace/ui/components/legend"
+import { LegendRail } from "@workspace/ui/components/legend"
 import { cn } from "@workspace/ui/lib/utils"
 
 import { STEPS } from "./drums"
@@ -75,10 +75,10 @@ function DrumGrid({
   )
   // A phone's squares: as wide as the columns allow, so they fill the width.
   // A column is a drum or a note, so the four drums get big squares and the
-  // twelve notes small ones. Measured against the box around the grid, less the
-  // lights beside it and the gaps between columns.
+  // twelve notes small ones. The lights sit outside this box, so only the gaps
+  // between columns come out of the width.
   const columns = ROWS.filter((row) => row.kind === showing).length || 1
-  const cell = `calc((100cqw - 1.25rem - ${(columns - 1) * 0.25}rem) / ${columns})`
+  const cell = `calc((100cqw - ${(columns - 1) * 0.25}rem) / ${columns})`
   const sections = React.useMemo(
     () =>
       SECTIONS.map((section) => (
@@ -92,15 +92,7 @@ function DrumGrid({
           )}
         >
           <LegendRail label={section.label} className="max-md:hidden" />
-          {/* On a phone the name goes over the columns instead of beside them. */}
-          <div
-            aria-hidden
-            className="flex h-6 flex-col justify-end gap-1 md:hidden"
-          >
-            <Legend className="text-center">{section.label}</Legend>
-            <span className="h-1.5 border-x border-t border-muted-foreground/60" />
-          </div>
-          <div className="flex flex-1 flex-col gap-1 max-md:flex-row max-md:justify-between">
+          <div className="flex flex-1 flex-col gap-1 max-md:flex-row max-md:justify-center">
             {ROWS.flatMap((rowData, row) =>
               rowData.kind !== section.kind
                 ? []
@@ -138,7 +130,7 @@ function DrumGrid({
 
   return (
     <div
-      className="flex w-full flex-col gap-2 max-md:flex-row"
+      className="relative flex w-full flex-col gap-2"
       style={{ "--cell": cell } as React.CSSProperties}
     >
       <div aria-hidden className="flex items-center gap-2 max-md:hidden">
@@ -155,10 +147,12 @@ function DrumGrid({
           ))}
         </div>
       </div>
-      {/* On a phone the lights run down the side, one beside each step. The
-          spacer is as tall as the name over the columns. */}
-      <div aria-hidden className="flex w-3 shrink-0 flex-col gap-2 md:hidden">
-        <span className="h-6" />
+      {/* On a phone the lights hang off the left of the grid. They are out of
+          the flow, so the squares stay centered on the page. */}
+      <div
+        aria-hidden
+        className="absolute top-0 right-[calc(100%+0.25rem)] w-3 md:hidden"
+      >
         <div className="flex flex-col gap-1">
           {Array.from({ length: STEPS }, (_, col) => (
             <span

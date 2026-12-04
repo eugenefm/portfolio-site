@@ -106,15 +106,24 @@ describe("the machine", () => {
     expect(engines).toHaveLength(0)
   })
 
-  test("a Home button above the title leads back to the portfolio", () => {
+  test("a Back link above the title leads back to the portfolio", () => {
     render(<DrumMachine />)
 
-    const home = screen.getByRole("link", { name: "Home" })
+    const bar = screen.getByRole("navigation", { name: "Machine" })
+    const back = screen.getByRole("link", { name: "Back" })
     const title = screen.getByRole("heading", { name: "Eugene.FM" })
+    const theme = within(bar).getByRole("button", { name: "Dark mode" })
 
-    expect(home.getAttribute("href")).toBe("/")
+    expect(bar.className).toContain("fixed")
+    expect(bar.className).toContain("top-0")
+    expect(bar.contains(back)).toBe(true)
+    expect(back.getAttribute("href")).toBe("/")
+    expect(back.className).toContain("justify-start")
+    expect(back.className).toContain("gap-3")
+    expect(theme.textContent.trim()).toBe("")
+    expect(theme.className).toContain("size-11")
     expect(
-      home.compareDocumentPosition(title) & Node.DOCUMENT_POSITION_FOLLOWING
+      back.compareDocumentPosition(title) & Node.DOCUMENT_POSITION_FOLLOWING
     ).toBeTruthy()
   })
 
@@ -609,11 +618,8 @@ describe("the legends", () => {
       "Instrument",
       "Presets",
       "Equalizer",
-      // Each section is named twice: beside its rows on a wide screen, and over
-      // its columns on a phone. Only one of the two shows.
+      // Beside the rows on a wide screen. A phone does not draw these.
       "Drums",
-      "Drums",
-      "Notes",
       "Notes",
     ])
   })
@@ -844,6 +850,18 @@ describe("the equalizer", () => {
 
 describe("the screens", () => {
   const nav = () => screen.getByRole("navigation", { name: "Screens" })
+
+  test("sits flush with the bottom of the window and reaches into the safe area", () => {
+    render(<DrumMachine />)
+
+    const bar = nav()
+    expect(bar.className).toContain("bottom-0")
+    expect(bar.className).not.toContain("border-t")
+    expect(bar.className).not.toContain("p-3")
+
+    const control = within(bar).getByRole("button", { name: "Controls" })
+    expect(control.className).toContain("env(safe-area-inset-bottom)")
+  })
   const tab = (name: string) => within(nav()).getByRole("button", { name })
   const current = () =>
     within(nav())
@@ -857,7 +875,7 @@ describe("the screens", () => {
       .getByRole("slider", { name: "Tempo" })
       .closest("[class*='md:flex-row']")
   const gridBlock = () =>
-    screen.getByRole("grid").closest("div.overflow-x-auto")
+    screen.getByRole("grid").closest("[class*='md:overflow-x-auto']")
   const section = (name: string) => screen.getByRole("rowgroup", { name })
   const tabStops = () =>
     screen

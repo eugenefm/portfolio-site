@@ -3,7 +3,8 @@ import { render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, test, vi } from "vitest"
 
-import { EDUCATION, EXPERIENCE, PROJECTS, TOOLKIT } from "./data"
+import { EXPERTISE, PROJECTS } from "./data"
+import { LOGOS } from "./logo-wall"
 import { Portfolio } from "./portfolio"
 
 vi.mock("@tanstack/react-router", () => ({
@@ -31,40 +32,29 @@ describe("the portfolio page", () => {
 
     expect(
       screen.getByRole("heading", {
-        name: "Here are some of my recent projects.",
+        name: "Recent projects",
       })
     ).toBeTruthy()
-    expect(
-      screen.getByRole("heading", {
-        name: "What I've done and where I did it.",
-      })
-    ).toBeTruthy()
-    expect(
-      screen.getByRole("heading", { name: "Get in touch with me." })
-    ).toBeTruthy()
+    expect(screen.getByRole("heading", { name: "Get in touch" })).toBeTruthy()
   })
 
-  test("lists the toolkit, 3 projects, experience, and education entries", () => {
+  test("lists the expertise and 3 projects", () => {
     render(<Portfolio />)
 
-    const toolkitList = screen.getByRole("list", { name: "My Toolkit" })
-    expect(toolkitList.querySelectorAll("li")).toHaveLength(TOOLKIT.length)
+    const expertiseList = screen.getByRole("list", { name: "Expertise" })
+    expect(expertiseList.querySelectorAll("li")).toHaveLength(EXPERTISE.length)
 
     expect(PROJECTS.map((project) => project.title)).toEqual([
-      "Frontend Modernization",
+      "DealMaker",
       "VTS",
       "TELUS Digital",
     ])
 
-    for (const job of EXPERIENCE) {
-      expect(
-        screen.getByRole("heading", { level: 4, name: job.company })
-      ).toBeTruthy()
-    }
-
-    for (const school of EDUCATION) {
-      expect(screen.getByText(school.school)).toBeTruthy()
-    }
+    const logoList = screen.getByRole("list", {
+      name: "Client and employer logos",
+    })
+    expect(logoList.querySelectorAll("li")).toHaveLength(LOGOS.length)
+    expect(logoList.querySelectorAll("svg")).toHaveLength(LOGOS.length)
   })
 
   test("expands and collapses project details on click", async () => {

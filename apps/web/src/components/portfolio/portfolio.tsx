@@ -12,20 +12,21 @@ import {
   CardTitle,
 } from "@workspace/ui/components/card"
 import { Input } from "@workspace/ui/components/input"
-import { Led } from "@workspace/ui/components/led"
+// import { Led } from "@workspace/ui/components/led"
 import { Legend, LegendBracket } from "@workspace/ui/components/legend"
-import { Panel, PanelHeader, PanelTitle } from "@workspace/ui/components/panel"
+import { Panel, PanelHeader } from "@workspace/ui/components/panel"
 import { cn } from "@workspace/ui/lib/utils"
 
 import {
-  EDUCATION,
-  EXPERIENCE,
+  // EDUCATION,
+  // EXPERIENCE,
+  EXPERTISE,
   PROJECTS,
   SOCIAL_LINKS,
-  TOOLKIT,
   type Project,
   type SocialLink,
 } from "./data"
+import { LogoWall } from "./logo-wall"
 import { MiniPlayer } from "./mini-player"
 
 function SocialIcon({ id }: { id: SocialLink["id"] }) {
@@ -63,7 +64,7 @@ function SectionHeading({
   return (
     <PanelHeader className="gap-2">
       <span className="type-label text-primary">{eyebrow}</span>
-      <PanelTitle>{title}</PanelTitle>
+      <h2 className="type-section uppercase">{title}</h2>
     </PanelHeader>
   )
 }
@@ -158,46 +159,14 @@ function ProjectCard({ project }: { project: Project }) {
 function Portfolio() {
   return (
     <div className="flex flex-col gap-12 pb-24">
-      <Panel id="about" className="flex flex-col gap-8 p-6 sm:p-10">
+      <Panel className="flex flex-col gap-8 p-6 sm:p-10">
         <div className="flex flex-col gap-6">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <span className="type-label text-primary">Software Developer</span>
             <Legend size="micro">Toronto</Legend>
           </div>
 
-          <div className="flex flex-col gap-4">
-            <h1 className="max-w-2xl type-display">Eugene Michasiw</h1>
-            <div className="flex max-w-3xl flex-col gap-4 text-base leading-relaxed text-foreground/90">
-              <p className="text-lg font-medium text-foreground">
-                Frontend isn&apos;t dead. It just moved up the stack.
-              </p>
-              <p>
-                AI can generate a UI in minutes. It can&apos;t decide how that
-                UI fits into a larger system, or keep a hundred small decisions
-                consistent across a team. Someone still has to build the
-                foundation. That&apos;s the work I do.
-              </p>
-              <p>
-                I&apos;m a full stack software developer with deep roots in
-                modern frontend. I build architecture that scales, design
-                systems teams actually adopt, and tooling that lets engineers
-                and AI agents ship fast without drifting from the design
-                language. Guardrails, not gatekeeping.
-              </p>
-              <p>
-                Accessibility is part of that foundation, not an afterthought.
-                Semantic, well-structured UI works for everyone, whether
-                that&apos;s a person with a screen reader or an agent parsing
-                the page.
-              </p>
-              <p>
-                I&apos;ve led design system initiatives at TELUS and VTS, and
-                I&apos;m now modernizing DealMaker&apos;s frontend platform. The
-                tools will keep changing. The need for solid foundations
-                won&apos;t.
-              </p>
-            </div>
-          </div>
+          <h1 className="max-w-2xl type-display uppercase">Eugene Michasiw</h1>
 
           <div className="flex flex-wrap items-start gap-6">
             <LegendBracket label="Connect">
@@ -224,22 +193,61 @@ function Portfolio() {
         </div>
 
         <div className="flex flex-col gap-3 border-t border-border pt-6">
-          <h2 className="type-label text-muted-foreground">My Toolkit</h2>
-          <ul aria-label="My Toolkit" className="flex flex-wrap gap-2">
-            {TOOLKIT.map((tool) => (
-              <li key={tool}>
-                <Badge variant="outline">{tool}</Badge>
+          <h2 className="type-label text-muted-foreground">Expertise</h2>
+          <ul aria-label="Expertise" className="flex flex-wrap gap-2">
+            {EXPERTISE.map((skill) => (
+              <li key={skill}>
+                <Badge variant="outline">{skill}</Badge>
               </li>
             ))}
           </ul>
         </div>
       </Panel>
 
-      <section id="portfolio" className="flex flex-col gap-6">
-        <SectionHeading
-          eyebrow="Portfolio"
-          title="Here are some of my recent projects."
+      <section
+        id="about"
+        className="relative flex flex-col gap-6 overflow-hidden border-b border-border pb-10"
+      >
+        <div
+          aria-hidden="true"
+          data-slot="grille"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,var(--muted-foreground)_1.75px,transparent_2.25px)] [mask-image:linear-gradient(345deg,black_0%,black_12%,transparent_70%)] bg-[length:14px_14px] bg-[position:bottom_right] opacity-15 md:[mask-image:linear-gradient(290deg,black_0%,black_18%,transparent_72%)]"
         />
+        <header className="relative flex flex-col gap-2">
+          <h2 className="type-section uppercase">Frontend isn&apos;t dead.</h2>
+          <p className="type-title text-muted-foreground">
+            It&apos;s harder than ever.
+          </p>
+        </header>
+        <div className="relative flex max-w-3xl flex-col gap-4 text-base leading-relaxed text-foreground/90">
+          <p>
+            AI can generate a UI in minutes. Without the right harness, it
+            can&apos;t decide how that UI fits into a larger system, or keep a
+            hundred small decisions consistent across a team. Someone still has
+            to build the foundation. That&apos;s the work I do.
+          </p>
+          <p>
+            I&apos;m a full stack software developer with deep roots in modern
+            frontend. I build architecture that scales, design systems that
+            teams actually adopt, and tooling that lets engineers and AI agents
+            ship fast without drifting from the design language. Guardrails, not
+            gatekeeping.
+          </p>
+          <p>
+            Accessibility is part of that foundation, not an afterthought.
+            Semantic, well-structured UI works for everyone, whether that&apos;s
+            a person with a screen reader or an agent navigating the page.
+          </p>
+          <p>
+            I&apos;ve led design system initiatives at TELUS and VTS, and
+            I&apos;m now modernizing DealMaker&apos;s frontend platform. The
+            tools will keep changing. The need for solid foundations won&apos;t.
+          </p>
+        </div>
+      </section>
+
+      <section id="portfolio" className="flex flex-col gap-6">
+        <SectionHeading eyebrow="Portfolio" title="Recent projects" />
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           {PROJECTS.map((project) => (
@@ -248,7 +256,9 @@ function Portfolio() {
         </div>
       </section>
 
-      <Panel id="resume" className="flex flex-col gap-10 p-6 sm:p-10">
+      <LogoWall />
+
+      {/* <Panel id="resume" className="flex flex-col gap-10 p-6 sm:p-10">
         <SectionHeading
           eyebrow="Resume"
           title="What I've done and where I did it."
@@ -313,10 +323,10 @@ function Portfolio() {
             ))}
           </div>
         </div>
-      </Panel>
+      </Panel> */}
 
       <Panel id="contact" className="flex flex-col gap-8 p-6 sm:p-10">
-        <SectionHeading eyebrow="Contact" title="Get in touch with me." />
+        <SectionHeading eyebrow="Contact" title="Get in touch" />
 
         <div className="grid gap-8 md:grid-cols-[1.3fr_0.7fr]">
           <form

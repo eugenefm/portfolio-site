@@ -48,44 +48,37 @@ const SOCIAL_LINKS: SocialLink[] = [
   { id: "github", label: "GitHub", href: "https://github.com/eugenefm/" },
 ]
 
-const TOOLKIT = [
-  "HTML5",
-  "CSS3",
-  "Sass",
-  "JavaScript",
-  "React / React-Native",
-  "Svelte / SvelteKit",
-  "Vue / Vuex",
-  "Vite / Vitest",
-  "Node / Express",
-  "AWS",
-  "TailwindCSS",
-  "Styled-components",
-  "Webpack",
-  "Jenkins",
-  "Jest",
-  "MongoDB",
-  "AngularJS",
-  "jQuery",
-  "REST APIs",
-  "Git / GitHub",
-  "Firebase",
-  "Wordpress",
-  "UI/UX Design",
-  "Adobe CC",
-  "Email Marketing",
+const EXPERTISE = [
+  "Generative UI",
+  "AI Chat Interfaces",
+  "AI-Assisted Development",
+  "Agent Tooling",
+  "Agent-Ready Accessibility",
+  "AI Guardrails",
+  "Design Systems",
+  "Design Tokens",
+  "Dynamic Theming",
+  "Frontend Architecture",
+  "Web Components",
+  "Accessibility",
+  "Legacy Migrations",
+  "Developer Tooling",
+  "Serverless Architecture",
+  "Technical Leadership",
+  "Innersource",
+  "Developer Documentation",
 ]
 
 const PROJECTS: Project[] = [
   {
     id: "dealmaker",
-    category: "DealMaker",
-    title: "Frontend Modernization",
+    category: "Frontend Modernization",
+    title: "DealMaker",
     summary:
-      "Led the modernization of DealMaker's frontend platform, migrating legacy Rails views to SvelteKit and building embeddable web components with a dynamic theming design system.",
+      "I lead the modernization of DealMaker's frontend platform, migrating legacy Rails views to SvelteKit and building embeddable web components with a dynamic theming design system.",
     details: [
-      "Architected a SvelteKit SPA and embeddable web components with dynamic white-label theming so host sites maintain seamless visual cohesion.",
-      "Built AI chat and generative UI experiences, and led major migrations of core frontend dependencies across the platform.",
+      "I architect a SvelteKit SPA and embeddable web components with dynamic white-label theming so host sites maintain seamless visual cohesion.",
+      "I build AI chat and generative UI experiences, and lead major migrations of core frontend dependencies across the platform.",
     ],
     tech: [
       "Svelte / SvelteKit",
@@ -102,7 +95,7 @@ const PROJECTS: Project[] = [
     category: "React Design System",
     title: "VTS",
     summary:
-      "As the lead engineer on VTS's Front-end Services Squad, I work to unify the company's applications on a single design system.",
+      "As the lead engineer on VTS's Front-end Services Squad, I worked to unify the company's applications on a single design system.",
     details: [
       "I developed new components, implemented a strategy for theming, supported innersource contributions and assisted in implementations.",
     ],
@@ -219,9 +212,9 @@ const EDUCATION: EducationItem[] = [
 export {
   EDUCATION,
   EXPERIENCE,
+  EXPERTISE,
   PROJECTS,
   SOCIAL_LINKS,
-  TOOLKIT,
   type EducationItem,
   type ExperienceItem,
   type Project,

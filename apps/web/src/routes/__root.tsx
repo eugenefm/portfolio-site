@@ -3,7 +3,7 @@ import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router"
 import appCss from "@workspace/ui/globals.css?url"
 
 import { DrumMachineProvider } from "@/components/drum-machine/use-drum-machine"
-import { ThemeToggle } from "@/components/theme-toggle"
+import { FloatingThemeToggle } from "@/components/theme-toggle"
 import { THEME_SCRIPT } from "@/lib/theme"
 
 const SITE_URL = "https://michasiw.com"
@@ -20,7 +20,7 @@ export const Route = createRootRoute({
       },
       {
         name: "viewport",
-        content: "width=device-width, initial-scale=1",
+        content: "width=device-width, initial-scale=1, viewport-fit=cover",
       },
       {
         title: "Portfolio",
@@ -125,9 +125,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        <div className="fixed top-3 right-3 z-50">
-          <ThemeToggle />
-        </div>
+        <FloatingThemeToggle />
         <DrumMachineProvider>{children}</DrumMachineProvider>
         <Scripts />
       </body>
