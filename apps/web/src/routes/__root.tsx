@@ -6,6 +6,12 @@ import { DrumMachineProvider } from "@/components/drum-machine/use-drum-machine"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { THEME_SCRIPT } from "@/lib/theme"
 
+const SITE_URL = "https://michasiw.com"
+const OG_TITLE = "Eugene Michasiw | Software Developer"
+const OG_DESCRIPTION =
+  "Frontend isn't dead. It just moved up the stack. Full stack software developer building scalable architecture, design systems, and agentic UI."
+const OG_IMAGE = `${SITE_URL}/og-image.png`
+
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -18,6 +24,67 @@ export const Route = createRootRoute({
       },
       {
         title: "Portfolio",
+      },
+      {
+        name: "description",
+        content: OG_DESCRIPTION,
+      },
+      {
+        property: "og:type",
+        content: "website",
+      },
+      {
+        property: "og:site_name",
+        content: "Eugene Michasiw",
+      },
+      {
+        property: "og:url",
+        content: `${SITE_URL}/`,
+      },
+      {
+        property: "og:title",
+        content: OG_TITLE,
+      },
+      {
+        property: "og:description",
+        content: OG_DESCRIPTION,
+      },
+      {
+        property: "og:image",
+        content: OG_IMAGE,
+      },
+      {
+        property: "og:image:width",
+        content: "1200",
+      },
+      {
+        property: "og:image:height",
+        content: "630",
+      },
+      {
+        property: "og:image:alt",
+        content:
+          "Eugene Michasiw — Software Developer. Frontend isn't dead. It just moved up the stack.",
+      },
+      {
+        name: "twitter:card",
+        content: "summary_large_image",
+      },
+      {
+        name: "twitter:site",
+        content: "@eugene_fm",
+      },
+      {
+        name: "twitter:title",
+        content: OG_TITLE,
+      },
+      {
+        name: "twitter:description",
+        content: OG_DESCRIPTION,
+      },
+      {
+        name: "twitter:image",
+        content: OG_IMAGE,
       },
     ],
     links: [
