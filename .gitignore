@@ -17,3 +17,8 @@ todos.json
 
 # typescript
 *.tsbuildinfo
+
+# agent tooling
+.agents
+.cursor/skills
+skills-lock.json

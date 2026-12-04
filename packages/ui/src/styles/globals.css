@@ -3,7 +3,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/inter";
+@import "@fontsource-variable/archivo/wdth.css";
 
 @custom-variant dark (&:is(.dark *));
 @source "../../../apps/**/*.{ts,tsx}";
@@ -11,122 +11,230 @@
 @source "../**/*.{ts,tsx}";
 
 @theme inline {
-    --font-heading: var(--font-sans);
-    --color-sidebar-ring: var(--sidebar-ring);
-    --color-sidebar-border: var(--sidebar-border);
-    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-    --color-sidebar-accent: var(--sidebar-accent);
-    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-    --color-sidebar-primary: var(--sidebar-primary);
-    --color-sidebar-foreground: var(--sidebar-foreground);
-    --color-sidebar: var(--sidebar);
-    --color-chart-5: var(--chart-5);
-    --color-chart-4: var(--chart-4);
-    --color-chart-3: var(--chart-3);
-    --color-chart-2: var(--chart-2);
-    --color-chart-1: var(--chart-1);
-    --color-ring: var(--ring);
-    --color-input: var(--input);
-    --color-border: var(--border);
-    --color-destructive: var(--destructive);
-    --color-accent-foreground: var(--accent-foreground);
-    --color-accent: var(--accent);
-    --color-muted-foreground: var(--muted-foreground);
-    --color-muted: var(--muted);
-    --color-secondary-foreground: var(--secondary-foreground);
-    --color-secondary: var(--secondary);
-    --color-primary-foreground: var(--primary-foreground);
-    --color-primary: var(--primary);
-    --color-popover-foreground: var(--popover-foreground);
-    --color-popover: var(--popover);
-    --color-card-foreground: var(--card-foreground);
-    --color-card: var(--card);
-    --color-foreground: var(--foreground);
-    --color-background: var(--background);
-    --radius-sm: calc(var(--radius) * 0.6);
-    --radius-md: calc(var(--radius) * 0.8);
-    --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) * 1.4);
-    --radius-2xl: calc(var(--radius) * 1.8);
-    --radius-3xl: calc(var(--radius) * 2.2);
-    --radius-4xl: calc(var(--radius) * 2.6);
-    --font-sans: 'Inter Variable', sans-serif;
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  /* Tokens with no shadcn slot. */
+  --color-signal: var(--signal);
+  --color-display: var(--display);
+  --color-display-foreground: var(--display-foreground);
+  --color-display-dim: var(--display-dim);
+
+  /* Small, hard-edged corners. Circles are for LEDs and knobs only. */
+  --radius-sm: 2px; /* chips, small accents */
+  --radius-md: 3px; /* badges, menu items, tab triggers */
+  --radius-lg: 4px; /* keys: buttons, inputs, selects, tabs */
+  --radius-xl: 6px; /* plates: cards, panels, popovers, dialogs */
+  --radius-2xl: 8px;
+  --radius-3xl: 10px;
+  --radius-4xl: 12px;
+}
+
+/* Flat surfaces. Elevation is a hairline; only floating layers get a shadow. */
+@theme {
+  --shadow-xs: 0 0 #0000;
+  --shadow-sm: 0 0 #0000;
+  --shadow-md: 0 1px 0 rgb(0 0 0 / 0.05), 0 8px 20px -10px rgb(27 26 26 / 0.35);
+  --shadow-lg:
+    0 1px 0 rgb(0 0 0 / 0.05), 0 16px 36px -14px rgb(27 26 26 / 0.45);
 }
 
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+  /* The page is the plate: one off-white for page, cards and popovers. Hairlines separate them. */
+  color-scheme: light;
+  --background: #eeebe8;
+  --foreground: #1b1a1a;
+  --card: #eeebe8;
+  --card-foreground: #1b1a1a;
+  --popover: #eeebe8;
+  --popover-foreground: #1b1a1a;
+
+  /* Orange key. #de330e is the lightest orange that still holds 4.5:1 with white. */
+  --primary: #de330e;
+  --primary-foreground: #ffffff;
+
+  /* Light gray key. */
+  --secondary: #cfcbc8;
+  --secondary-foreground: #1b1a1a;
+  --muted: #d9d5d2;
+  --muted-foreground: #5a5655;
+  --accent: #d3cfcc;
+  --accent-foreground: #1b1a1a;
+  --destructive: #b3150c;
+
+  --border: #bdb9b6;
+  /* Field edges need 3:1 against the page, so they are darker than --border. */
+  --input: #7f7b79;
+  --ring: #de330e;
+
+  /* The pure device orange. LEDs, lit steps, large fills. Never small text. */
+  --signal: #fc3a10;
+
+  /* Black glass with lit and unlit segments. Stays dark in both themes. */
+  --display: #151515;
+  --display-foreground: #f4f1ee;
+  --display-dim: #2c2a2a;
+
+  --chart-1: #fc3a10;
+  --chart-2: #3d94d6;
+  --chart-3: #e0447a;
+  --chart-4: #8d8988;
+  --chart-5: #252525;
+
+  --radius: 0.25rem;
+
+  --sidebar: #eeebe8;
+  --sidebar-foreground: #1b1a1a;
+  --sidebar-primary: #de330e;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #cfcbc8;
+  --sidebar-accent-foreground: #1b1a1a;
+  --sidebar-border: #bdb9b6;
+  --sidebar-ring: #de330e;
 }
 
+/* Derived from the display glass and the key black. Not part of the reference. */
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+  color-scheme: dark;
+  --background: #1c1b1a;
+  --foreground: #ece8e5;
+  --card: #1c1b1a;
+  --card-foreground: #ece8e5;
+  --popover: #1c1b1a;
+  --popover-foreground: #ece8e5;
+
+  --primary: #de330e;
+  --primary-foreground: #ffffff;
+
+  --secondary: #2e2c2b;
+  --secondary-foreground: #ece8e5;
+  --muted: #262423;
+  --muted-foreground: #a39f9c;
+  --accent: #33312f;
+  --accent-foreground: #ece8e5;
+  --destructive: #ff6b5e;
+
+  --border: rgb(255 255 255 / 0.12);
+  --input: rgb(255 255 255 / 0.38);
+  --ring: #fc3a10;
+
+  --signal: #fc3a10;
+
+  --display: #0b0b0b;
+  --display-foreground: #f4f1ee;
+  --display-dim: #232121;
+
+  --chart-1: #fc3a10;
+  --chart-2: #5aa9e6;
+  --chart-3: #ee6a98;
+  --chart-4: #8d8988;
+  --chart-5: #ece8e5;
+
+  --sidebar: #1c1b1a;
+  --sidebar-foreground: #ece8e5;
+  --sidebar-primary: #de330e;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #33312f;
+  --sidebar-accent-foreground: #ece8e5;
+  --sidebar-border: rgb(255 255 255 / 0.12);
+  --sidebar-ring: #fc3a10;
+}
+
+/*
+ * Type. Archivo's width axis does the work: wide for titles, a touch wide for
+ * legends. Utilities rather than --text-* keys so cn() never mistakes them for colors.
+ */
+@utility type-display {
+  font-stretch: 125%;
+  font-size: clamp(1.75rem, 1rem + 2.5vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+@utility type-title {
+  font-stretch: 112%;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+@utility type-label {
+  font-stretch: 106%;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@utility type-micro {
+  font-size: 0.625rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@utility type-readout {
+  font-stretch: 110%;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    }
+  }
   body {
-    @apply bg-background text-foreground;
-    }
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+/* A solid orange outline instead of a soft ring. Unlayered so it beats outline-none. */
+:is(
+  button,
+  a[href],
+  [role="button"],
+  [role="tab"],
+  [role="checkbox"],
+  [role="radio"],
+  [role="switch"],
+  [role="slider"]
+):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  --tw-ring-shadow: 0 0 #0000;
 }

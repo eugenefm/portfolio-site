@@ -2,6 +2,10 @@ import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router"
 
 import appCss from "@workspace/ui/globals.css?url"
 
+import { DrumMachineProvider } from "@/components/drum-machine/use-drum-machine"
+import { ThemeToggle } from "@/components/theme-toggle"
+import { THEME_SCRIPT } from "@/lib/theme"
+
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -13,7 +17,7 @@ export const Route = createRootRoute({
         content: "width=device-width, initial-scale=1",
       },
       {
-        title: "TanStack Start Starter",
+        title: "Portfolio",
       },
     ],
     links: [
@@ -22,11 +26,15 @@ export const Route = createRootRoute({
         href: appCss,
       },
     ],
+    // Sets the theme before the first paint, so there is no flash.
+    scripts: [{ children: THEME_SCRIPT }],
   }),
   notFoundComponent: () => (
-    <main className="container mx-auto p-4 pt-16">
-      <h1>404</h1>
-      <p>The requested page could not be found.</p>
+    <main className="mx-auto max-w-6xl p-6 pt-16">
+      <h1 className="type-display">404</h1>
+      <p className="mt-2 type-label text-muted-foreground">
+        The requested page could not be found.
+      </p>
     </main>
   ),
   shellComponent: RootDocument,
@@ -34,12 +42,15 @@ export const Route = createRootRoute({
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
       <body>
-        {children}
+        <div className="fixed top-3 right-3 z-50">
+          <ThemeToggle />
+        </div>
+        <DrumMachineProvider>{children}</DrumMachineProvider>
         <Scripts />
       </body>
     </html>

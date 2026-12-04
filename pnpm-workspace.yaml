@@ -1,0 +1,20 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+allowBuilds:
+  esbuild: true
+minimumReleaseAgeExclude:
+  - "@shadcn/registry@0.3.0"
+  - "@ui-sdk/core@0.1.0-beta.24"
+  - "@ui-sdk/react@0.1.0-beta.24"
+  - lucide-react@1.87.0
+  - shadcn@4.24.0
+permissions:
+  "@tanstack/devtools-vite":
+    skills: true
+  "@tanstack/react-router":
+    skills: true
+  "@tanstack/react-start":
+    skills: true
+  "@ui-sdk/core":
+    skills: true
